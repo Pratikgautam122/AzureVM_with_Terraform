@@ -70,3 +70,72 @@ This project demonstrates how to deploy and configure infrastructure on Microsof
 ```bash
 echo "<h1>Hello from Terraform on Azure</h1>" > /var/www/html/index.html
 ```
+
+## 7. Steps to Deploy
+
+### Step 1: Authenticate to Azure CLI
+```bash
+az login
+az account set --subscription "<subscription_id>"
+```
+
+### Step 2: Initialize Terraform
+```bash
+terraform init
+```
+
+### Step 3: Validate the configuration
+```bash
+terraform validate
+```
+
+### Step 4: Plan the deployment
+```bash
+terraform plan
+```
+
+### Step 5: Apply the Terraform script
+```bash
+terraform apply
+```
+
+### Step 6: Access the VM
+```bash
+ssh azureuser@<public_ip>
+```
+
+The Apache server should display a "Hello from Terraform on Azure" page when accessed via browser.
+
+## 8. Documentation Process
+
+1. **Project Setup:** Defined objectives, tools, and expected deliverables
+2. **Terraform Script Development:** Created `main.tf` and iteratively added resources
+3. **Troubleshooting:** Encountered and resolved:
+   - Region and subscription policy restrictions
+   - Static vs dynamic IP allocation errors
+   - VM size validation errors
+   - Syntax errors in custom user script
+4. **Testing:** Deployed resources, confirmed network access, Apache installation, and public IP reachability
+5. **Final Documentation:** Summarized the entire process, captured lessons learned, and included troubleshooting insights for reproducibility
+
+## 9. Repository Structure
+
+```
+terraform-azure-project/
+│
+├── main.tf             # Terraform configuration
+├── README.md           # Project description and instructions
+├── .terraform.lock.hcl # Terraform dependency lock file
+└── .gitignore          # Ignore Terraform state files
+```
+
+## 10. Lessons Learned
+
+- Azure for Students subscriptions have specific limitations on regions, VM sizes, and IP allocation
+- Infrastructure as Code enables reproducible and version-controlled infrastructure deployments
+- Proper troubleshooting documentation helps resolve similar issues faster in future projects
+- Terraform provides a declarative approach to managing cloud resources efficiently
+
+---
+
+**Project completed as part of PRG310 coursework**
